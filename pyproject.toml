@@ -1,0 +1,39 @@
+[project]
+name = "ambitdb"
+version = "0.1.0"
+description = "Python client for AmbitDB, the access graph database: who can reach what, today or on any day."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["ambitdb", "access", "graph", "database", "security", "iam"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Database :: Front-Ends",
+    "Topic :: Security",
+]
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.5"]
+
+[project.urls]
+Homepage = "https://github.com/ambitdb/ambitdb-python"
+AmbitDB = "https://github.com/ambitdb/ambitdb"
+Protocol = "https://github.com/ambitdb/ambitdb/blob/main/docs/PROTOCOL.md"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

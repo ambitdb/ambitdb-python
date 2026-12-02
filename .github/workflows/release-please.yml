@@ -1,0 +1,31 @@
+# Each merge to main updates an open "chore(main): release X.Y.Z" PR: the next version (from the
+# feat:/fix: commit titles since the last release), the version in pyproject.toml and client.py,
+# and the CHANGELOG. Merging that PR tags vX.Y.Z and creates the GitHub release.
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      created: ${{ steps.rp.outputs.release_created }}
+      tag: ${{ steps.rp.outputs.tag_name }}
+    steps:
+      - id: rp
+        uses: googleapis/release-please-action@v5
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
